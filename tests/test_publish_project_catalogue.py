@@ -36,6 +36,25 @@ class PublishCatalogueTests(unittest.TestCase):
             self.assertEqual(json.loads(backup.read_text()), {"12345-": "Original bridge"})
             self.assertEqual(list(root.glob("*.tmp")), [])
 
+    def test_persistent_reader_lock_preserves_catalogue_and_reports_how_to_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "Export.csv"
+            source.write_text('Project No - Title\n12345 - Updated bridge\n')
+            target = root / "project_aliases.json"
+            target.write_text('{"12345-": "Original bridge"}')
+            with target.open("rb"):
+                result = subprocess.run(
+                    ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(SCRIPT),
+                     "-CsvPath", str(source), "-CataloguePath", str(target)],
+                    capture_output=True, text=True, timeout=20,
+                )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("The project catalogue is still in use", result.stderr)
+            self.assertIn("previous catalogue has been kept", result.stderr)
+            self.assertEqual(json.loads(target.read_text()), {"12345-": "Original bridge"})
+            self.assertEqual(list(root.glob("*.tmp")), [])
+
     def test_batch_uses_newest_download_and_accepts_dragged_path_with_spaces(self):
         with tempfile.TemporaryDirectory(prefix="catalogue workflow ") as tmp:
             root = Path(tmp)

@@ -54,7 +54,20 @@ try {
             $backups = Join-Path $directory 'Backups'
             [System.IO.Directory]::CreateDirectory($backups) | Out-Null
             $backup = Join-Path $backups ('project_aliases_' + (Get-Date -Format 'yyyyMMdd_HHmmss_fff') + '.json')
-            [System.IO.File]::Replace($temporary, $CataloguePath, $backup)
+            $deadline = [DateTime]::UtcNow.AddSeconds(10)
+            while ($true) {
+                try {
+                    [System.IO.File]::Replace($temporary, $CataloguePath, $backup)
+                    break
+                } catch {
+                    $errorCode = $_.Exception.GetBaseException().HResult -band 0xFFFF
+                    if ($errorCode -notin 32, 33) { throw }
+                    if ([DateTime]::UtcNow -ge $deadline) {
+                        throw 'The project catalogue is still in use. Close any editor or preview displaying it, then try again. The previous catalogue has been kept.'
+                    }
+                    Start-Sleep -Milliseconds 500
+                }
+            }
         } else {
             [System.IO.File]::Move($temporary, $CataloguePath)
         }

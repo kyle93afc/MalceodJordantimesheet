@@ -9,7 +9,7 @@ Python is not required. The installer keeps your existing personal settings and 
 
 ## Use shared project descriptions
 
-Use version 2.3.4 or later to load descriptions from `Projects\project_aliases.json` automatically. Existing installations need this update once. This network build has not been published through GitHub auto-update.
+Use version 2.3.4 or later to load descriptions from `Projects\project_aliases.json` automatically. Existing installations need this update once. Accept the in-app update when offered, or use the network installer.
 
 The app checks the catalogue at startup and every five minutes. Keep `W:` connected for the first download and later updates. After the first download, the local cache supplies descriptions offline.
 
@@ -20,6 +20,8 @@ Personal aliases take precedence over shared descriptions. In **Settings**, remo
 1. Export the project list from CMAP as a CSV.
 2. Drag the CSV onto `Update projects.bat`. Alternatively, double-click the batch file to use the newest `Export_*.csv` in your Downloads folder.
 3. Check that the command reports the published project count.
+
+The publisher retries file-lock conflicts for up to ten seconds. If the catalogue remains locked, it keeps the previous file. Close any editor or preview displaying the catalogue and try again.
 
 The publisher includes only project numbers and descriptions. It excludes budgets, completion percentages, client columns, and owners. It keeps historical descriptions omitted from the latest export. Previous catalogues are saved in `Projects\Backups`.
 
