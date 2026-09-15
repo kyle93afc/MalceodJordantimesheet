@@ -108,3 +108,10 @@ Scope: current v2.3 work versus released application `52d9ce5`; review only, no 
 - [x] 77 tests; 13/13 reviewer evidence checks flip to fixed; 2.3.0 built and smoke-run in an isolated temp root, Outlook off
 - [ ] OPEN with user: overlap policy; calendar attribution scope (any inferred window vs Teams/Outlook only)
 - [ ] RELEASE GATES: two real PCs on one OneDrive account (offline, reconnect, overlap, restart mid-setup); real Outlook recurrence/timezone check; live-tracker migration once user decides on today's duplicate files
+
+## Week view crash on a damaged day file (2026-09-15, colleague report)
+- [x] Reproduced: real window, offscreen, truncated/empty own project_history JSON on a day last week; Previous click kills the process (exit 0xC0000409), nothing in timetracker.log
+- [x] load_day reports an unreadable own file in `unreadable` like a peer; load_week keeps the union over the week; week tab shows the notice
+- [x] sys.excepthook logs any exception escaping a Qt slot instead of PyQt5 aborting
+- [x] 91 tests; repro passes in both damaged modes; hook check: survives + traceback in log
+- [ ] Release 2.3.3 (CI PAT expired: build locally, gh release create) so the colleague picks it up; then read their timetracker.log warning to see which file is damaged
