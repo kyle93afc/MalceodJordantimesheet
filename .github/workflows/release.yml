@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r timesheetorg/requirements.txt
-          pip install pyinstaller pytest
+          pip install pyinstaller pytest psutil
 
       - name: Run tests
         working-directory: timesheetorg
@@ -43,14 +43,6 @@ jobs:
           QT_QPA_PLATFORM: offscreen
         run: python tools/verify_quiet_review.py --theme light --output artifacts/quiet-review-light
 
-      - name: Retain quiet review evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: quiet-review-evidence
-          path: timesheetorg/artifacts/
-          if-no-files-found: error
-
       - name: Run catalogue publisher tests
         run: python -m unittest discover -s tests
 
@@ -58,6 +50,24 @@ jobs:
         run: |
           cd timesheetorg
           pyinstaller timetracker.spec
+
+      - name: Verify frozen update and restart
+        working-directory: timesheetorg
+        run: |
+          $releaseVersion = python -c "from version import VERSION; print(VERSION)"
+          python tools/verify_frozen_update.py --exe dist/TimeTracker.exe --version $releaseVersion --output artifacts/frozen-update
+
+      - name: Retain release verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-verification
+          path: |
+            timesheetorg/artifacts/quiet-review-dark/
+            timesheetorg/artifacts/quiet-review-light/
+            timesheetorg/artifacts/frozen-update/result.json
+            timesheetorg/artifacts/frozen-update/driver-build.txt
+          if-no-files-found: error
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

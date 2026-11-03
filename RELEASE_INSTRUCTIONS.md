@@ -75,8 +75,11 @@ If GitHub Actions is unavailable or you need to release locally:
 
 ```bash
 cd timesheetorg
-pyinstaller timetracker.spec
+python -m PyInstaller timetracker.spec
+python tools/verify_frozen_update.py --exe dist/TimeTracker.exe --version X.Y.Z --output artifacts/frozen-update
 ```
+
+The frozen update check requires `psutil` and the normal Windows build dependencies. It replaces a disposable installed executable through the real updater, waits for the old runtime to disappear, and verifies the replacement starts with its own Python DLL. Read `artifacts/frozen-update/result.json` before publishing.
 
 #### Step 3: Create GitHub release manually
 
@@ -92,6 +95,7 @@ gh release create vX.Y.Z timesheetorg/dist/TimeTracker.exe --title "vX.Y.Z" --no
 - [ ] Commit the version change
 - [ ] Create and push git tag `vX.Y.Z`
 - [ ] Verify GitHub Actions build succeeds (or build manually)
+- [ ] Run the frozen update check against the executable being published
 - [ ] Verify release appears at https://github.com/kyle93afc/MalceodJordantimesheet/releases
 - [ ] Verify `TimeTracker.exe` is attached as a release asset
 - [ ] (Optional) Edit release notes on GitHub
