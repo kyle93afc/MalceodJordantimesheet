@@ -19,5 +19,5 @@ The updater swaps whatever exe is running in place, so installed users keep `Tim
 
 ## Consequences
 
-- Do not "fix" the naming difference; a guard test in `tests/test_update_installer.py` pins `INSTALLED_EXE_NAME`.
+- Installer tests verify that existing `TimeSheet.exe` copies are recognized. Preserve the naming difference.
 - Renaming the installed file would need a migration step (detect old name, rename, rewrite Run key + shortcut) — only worth it if there is a user-facing reason.

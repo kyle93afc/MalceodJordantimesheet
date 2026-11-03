@@ -38,7 +38,7 @@ class PublishCatalogueTests(unittest.TestCase):
 
     def test_persistent_reader_lock_preserves_catalogue_and_reports_how_to_retry(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+            root = Path(tmp).resolve()
             source = root / "Export.csv"
             source.write_text('Project No - Title\n12345 - Updated bridge\n')
             target = root / "project_aliases.json"
@@ -50,8 +50,9 @@ class PublishCatalogueTests(unittest.TestCase):
                     capture_output=True, text=True, timeout=20,
                 )
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("The project catalogue is still in use", result.stderr)
-            self.assertIn("previous catalogue has been kept", result.stderr)
+            diagnostic = " ".join(result.stderr.split())
+            self.assertIn("The project catalogue is still in use", diagnostic)
+            self.assertIn("previous catalogue has been kept", diagnostic)
             self.assertEqual(json.loads(target.read_text()), {"12345-": "Original bridge"})
             self.assertEqual(list(root.glob("*.tmp")), [])
 
