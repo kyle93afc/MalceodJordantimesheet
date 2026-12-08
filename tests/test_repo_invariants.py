@@ -33,7 +33,7 @@ class ReleaseIdentityTests(unittest.TestCase):
 
     def test_release_tag_must_match_version(self):
         workflow = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
-        self.assertIn("Check tag matches version.py", workflow)
+        self.assertIn('test "$GITHUB_REF_NAME" = "v$version"', workflow)
 
 
 class PackagingTests(unittest.TestCase):

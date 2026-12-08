@@ -34,7 +34,7 @@ That's it. The window title and update checker read from this constant automatic
 
 The GitHub Actions workflow builds and releases automatically when you push a version tag.
 
-**Currently broken:** every tag build since at least v2.3.6 has stopped at checkout. The `GH_PAT` secret cannot read the private `timesheetorg` submodule. Replace the secret, or use Option B.
+**Currently broken:** every tag build since at least v2.3.6 has stopped at checkout. Checkout rejects the `GH_PAT` secret. Replace the secret, or use Option B.
 
 #### Step 1: Update the version
 
