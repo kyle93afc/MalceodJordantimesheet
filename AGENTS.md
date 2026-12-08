@@ -5,8 +5,7 @@ Applies to this repository and its `timesheetorg/` Git submodule. `CLAUDE.md` im
 ## Working here
 
 - Application code belongs in `timesheetorg/`. When committing, commit submodule changes before updating the parent repository's submodule pointer.
-- Before changing behavior, read the relevant code and applicable entries in [tasks/lessons.md](tasks/lessons.md).
-- Run the relevant existing checks. Report results, artifact paths, and any unverified behavior.
+- Run the tests with `python -m pytest tests -q` in `timesheetorg/` and in the repo root. Report results, artifact paths, and any unverified behavior.
 
 ## Design
 
@@ -22,7 +21,5 @@ Applies to this repository and its `timesheetorg/` Git submodule. `CLAUDE.md` im
 ## References
 
 - For setup, running, or builds, read [README.md](README.md).
-- For tracking and storage behavior, read [CONTEXT.md](CONTEXT.md).
 - For E2E commands and artifacts, read [the verification instructions](timesheetorg/README.md#review-uncertain-time).
-- Before installer or updater changes, read [the executable naming decision](docs/adr/0001-installed-executable-name.md).
 - For version changes or releases, read [RELEASE_INSTRUCTIONS.md](RELEASE_INSTRUCTIONS.md) and [the release workflow](.github/workflows/release.yml).
