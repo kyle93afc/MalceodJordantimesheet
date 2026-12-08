@@ -22,6 +22,12 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Check tag matches version.py
+        shell: bash
+        run: |
+          version=$(cd timesheetorg && python -c "from version import VERSION; print(VERSION)")
+          test "$GITHUB_REF_NAME" = "v$version" || { echo "::error::tag $GITHUB_REF_NAME does not match v$version"; exit 1; }
+
       - name: Install dependencies
         run: |
           pip install -r timesheetorg/requirements.txt
@@ -43,7 +49,7 @@ jobs:
           QT_QPA_PLATFORM: offscreen
         run: python tools/verify_quiet_review.py --theme light --output artifacts/quiet-review-light
 
-      - name: Run catalogue publisher tests
+      - name: Run repo checks
         run: python -m unittest discover -s tests
 
       - name: Build executable

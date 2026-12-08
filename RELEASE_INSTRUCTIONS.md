@@ -30,9 +30,11 @@ That's it. The window title and update checker read from this constant automatic
 
 ## Release Process
 
-### Option A: Automated (Recommended)
+### Option A: Automated
 
 The GitHub Actions workflow builds and releases automatically when you push a version tag.
+
+**Currently broken:** every tag build since at least v2.3.6 has stopped at checkout. Checkout rejects the `GH_PAT` secret. Replace the secret, or use Option B.
 
 #### Step 1: Update the version
 
@@ -127,14 +129,6 @@ gh release create vX.Y.Z timesheetorg/dist/TimeTracker.exe --title "vX.Y.Z" --no
 - The GitHub API allows 60 unauthenticated requests/hour — more than enough
 - Update logs are written to `%LOCALAPPDATA%\TimeSheet\update.log`
 - The asset name in GitHub releases must be `TimeTracker.exe` (matches `ASSET_NAME` in `update_checker.py`)
-
----
-
-## Notes for AI Assistants
-
-1. **Version consistency**: The version in `version.py` and the git tag must match (e.g. `1.2.0` in code, `v1.2.0` as tag).
-2. **Git tag format**: Tags use a `v` prefix: `v1.2.0`, not `1.2.0`.
-3. **Single version source**: Only `timesheetorg/version.py` needs updating. Everything else reads from it.
-4. **Asset name**: The release must contain an asset named `TimeTracker.exe` for auto-update to find it.
-5. **Release notes**: Write meaningful notes — they're shown to users in the update dialog.
-6. **Network deployment**: The old network-share deployment (`build_and_prepare.bat`) still works independently of GitHub releases.
+- Release notes are shown to users in the update dialog. Write them for users.
+- `tests/test_repo_invariants.py` and the workflow's tag check enforce the version, tag and asset-name rules.
+- The network-share deployment (`build_and_prepare.bat`) works independently of GitHub releases.
